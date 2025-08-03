@@ -1,0 +1,19 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+
+.footer {
+  width: 100%;
+  background: v.$secundario;
+  color: v.$texto;
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  box-shadow: 0 -2px 12px rgba(33,36,68,0.10);
+  margin-top: 6rem;
+  animation: fadeInUp 1s cubic-bezier(.77,0,.18,1) both;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}

@@ -1,0 +1,96 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+@use "sass:color" as c;
+
+@keyframes navbarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconScaleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.navbar {
+  @include m.contenedor;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  animation: navbarFadeIn 0.8s cubic-bezier(.77,0,.18,1) both;
+
+  &__logo {
+    color: v.$destacado;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+    &:hover {
+      cursor: default;
+      color: c.scale(v.$destacado, $lightness: 10%);
+      text-shadow: 0 2px 12px v.$destacado;
+      transform: scale(1.05);
+    }
+  }
+
+  &__links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    list-style: none;
+
+    a {
+      color: v.$texto;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s, transform 0.3s;
+      &:hover {
+        color: v.$destacado;
+        transform: translateY(-2px) scale(1.07);
+      }
+      &::after {
+        content: '';
+        display: block;
+        width: 0;
+        height: 2px;
+        background: v.$destacado;
+        transition: width 0.3s;
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+      }
+      &:hover::after {
+        width: 100%;
+      }
+    }
+  }
+
+  .social a img {
+    width: 35px;
+    margin-left: 1rem;
+    filter: grayscale(2) brightness(1.5);
+    transition: filter 0.3s, transform 0.3s;
+    opacity: 0;
+    animation: iconScaleFadeIn 0.7s cubic-bezier(.77,0,.18,1) forwards;
+    animation-delay: 0.5s;
+    &:hover {
+      filter: none;
+      transform: scale(1.15);
+    }
+  }
+}

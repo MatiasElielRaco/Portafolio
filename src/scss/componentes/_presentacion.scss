@@ -1,0 +1,54 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+@use 'sass:color' as c;
+
+.presentation {
+    @include m.contenedor;
+    margin-top: 5rem;
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    padding: 4rem 0;
+    animation: fadeSlideIn 1s cubic-bezier(.77,0,.18,1) both;
+
+  &__icon {
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: iconScaleFadeIn 1.2s cubic-bezier(.77,0,.18,1) both;
+
+    img {
+      width: 180px;
+      height: 180px;
+      filter: drop-shadow(0 2px 8px v.$acento);
+    }
+  }
+
+  &__title {
+    font-size: 4rem;
+    color: v.$destacado;
+    margin-bottom: 1rem;
+    animation: fadeRightIn 1.2s cubic-bezier(.77,0,.18,1) both;
+  }
+
+  &__description {
+    font-size: 2.5rem;
+    color: v.$texto;
+    animation: fadeRightIn 1.4s cubic-bezier(.77,0,.18,1) both;
+  }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(-40px);}
+  to { opacity: 1; transform: translateX(0);}
+}
+@keyframes iconScaleFadeIn {
+  from { opacity: 0; transform: scale(0.8);}
+  to { opacity: 1; transform: scale(1);}
+}
+@keyframes fadeRightIn {
+  from { opacity: 0; transform: translateX(40px);}
+  to { opacity: 1; transform: translateX(0);}
+}

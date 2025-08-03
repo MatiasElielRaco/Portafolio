@@ -1,0 +1,30 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+
+.about {
+  @include m.contenedor;
+  margin-top: 8rem;
+
+  &__title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: v.$destacado;
+    margin-bottom: 2rem;
+  }
+
+  &__text {
+    font-size: 2rem;
+    color: v.$texto;
+    line-height: 1.7;
+    background: v.$secundario;
+    border-radius: v.$radio;
+    padding: 2rem 2.5rem;
+    box-shadow: v.$sombra;
+    animation: fadeInUp 1s cubic-bezier(.77,0,.18,1) both;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}

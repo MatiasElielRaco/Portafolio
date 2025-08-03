@@ -1,0 +1,86 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+@use 'sass:color' as c;
+
+.skills {
+  @include m.contenedor;
+  margin-top: 10rem;
+
+  &__title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: v.$destacado;
+    text-align: left;
+    margin-bottom: 4rem;
+  }
+
+  &__list {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    justify-content: flex-start;
+
+    img {
+      width: 55px;
+      height: 55px;
+      filter: drop-shadow(0 2px 8px v.$acento);
+      opacity: 0;
+      transform: scale(0.8);
+      animation: skillFadeIn 0.7s cubic-bezier(.77,0,.18,1) forwards;
+      transition: filter 0.3s, transform 0.3s;
+
+      &:hover {
+        transform: scale(1.15) rotate(-6deg);
+      }
+    }
+
+    // Colores personalizados por tecnología
+    img[alt="HTML5"]:hover {
+      filter: drop-shadow(0 4px 16px #e34c26);
+    }
+    img[alt="Sass"]:hover {
+      filter: drop-shadow(0 4px 16px #cf649a);
+    }
+    img[alt="JavaScript"]:hover {
+      filter: drop-shadow(0 4px 16px #f7e018);
+    }
+    img[alt="PHP"]:hover {
+      filter: drop-shadow(0 4px 16px #777bb3);
+    }
+    img[alt="MySQL"]:hover {
+      filter: drop-shadow(0 4px 16px #00758f);
+    }
+  }
+
+  ul {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+
+    li {
+      background: v.$secundario;
+      color: v.$texto;
+      padding: 0.7rem 2rem;
+      border-radius: 2rem;
+      font-size: 1.7rem;
+      font-weight: 500;
+      box-shadow: 0 2px 12px rgba(33,36,68,0.10);
+      transition: background 0.3s, color 0.3s;
+      &:hover {
+        cursor: pointer;
+        background: v.$destacado;
+        color: v.$blanco;
+      }
+    }
+  }
+}
+
+@keyframes skillFadeIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+

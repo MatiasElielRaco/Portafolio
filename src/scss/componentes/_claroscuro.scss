@@ -1,0 +1,127 @@
+@use 'base/variables' as v;
+
+.modo-claro {
+  background: v.$gris;
+
+  .footer,
+  .about__text,
+  .contacto__info {
+    background: v.$blanco;
+    color: v.$negro !important;
+  }
+
+  .navbar {
+    background: v.$blanco;
+    box-shadow: 0 2px 12px rgba(33,36,68,0.1);
+    padding: 2rem 5rem;
+    border-radius: .5rem;
+
+    .logo a,
+    .navbar__links a {
+      color: v.$negro !important;
+      transition: color 0.3s;
+      &:hover {
+        color: v.$destacado !important;
+      }
+    }
+  }
+
+    .presentation {
+        color: v.$negro;
+
+        &__icon img {
+        filter: drop-shadow(0 2px 8px v.$acento);
+        }
+        &__description {
+        color: v.$negro;
+        }
+    }
+
+    .projects__card {
+        background: v.$blanco;
+
+        p {
+            color: v.$negro;
+        }
+    }
+
+  .skills__list img {
+    filter: drop-shadow(0 2px 8px v.$secundario);
+  }
+
+  .social a img[alt="GitHub"] {
+    filter: drop-shadow(0 2px 8px #333) brightness(1.1);
+  }
+  .social a img[alt="LinkedIn"] {
+    filter: drop-shadow(0 2px 8px #0077b5) brightness(1.1);
+  }
+}
+
+.btn-inicio,
+.btn-modo {
+  position: fixed;
+  bottom: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  font-size: 2rem;
+  box-shadow: 0 2px 12px rgba(33,36,68,0.15);
+  cursor: pointer;
+  z-index: 1000;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.btn-inicio {
+  right: 2rem;
+  background: v.$destacado;
+  color: v.$blanco;
+  &:hover {
+    background: v.$acento;
+    transform: scale(1.1);
+  }
+}
+
+.btn-modo {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  font-size: 2.4rem;
+  background: linear-gradient(135deg, v.$secundario 60%, v.$destacado 100%);
+  color: v.$blanco;
+  box-shadow: 0 4px 16px rgba(33,36,68,0.18);
+  cursor: pointer;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    background: linear-gradient(135deg, v.$destacado 60%, v.$acento 100%);
+    color: v.$blanco;
+    transform: scale(1.12) rotate(-8deg);
+    box-shadow: 0 8px 24px rgba(233,69,96,0.18);
+  }
+}
+
+// Navbar fija
+.navbar--fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(33,36,68,0.10);
+  background: v.$secundario;
+  z-index: 999;
+  animation: navbarFixedFadeIn 0.4s;
+}
+
+@keyframes navbarFixedFadeIn {
+  from { opacity: 0; transform: translateY(-20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
