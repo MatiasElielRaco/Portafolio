@@ -36,19 +36,25 @@
 
     // Colores personalizados por tecnología
     img[alt="HTML5"]:hover {
-      filter: drop-shadow(0 4px 16px #e34c26);
+      filter: drop-shadow(0 4px 16px v.$naranja);
     }
     img[alt="Sass"]:hover {
-      filter: drop-shadow(0 4px 16px #cf649a);
+      filter: drop-shadow(0 4px 16px v.$rosa);
     }
     img[alt="JavaScript"]:hover {
-      filter: drop-shadow(0 4px 16px #f7e018);
+      filter: drop-shadow(0 4px 16px v.$amarillo);
     }
     img[alt="PHP"]:hover {
-      filter: drop-shadow(0 4px 16px #777bb3);
+      filter: drop-shadow(0 4px 16px v.$violeta);
     }
     img[alt="MySQL"]:hover {
-      filter: drop-shadow(0 4px 16px #00758f);
+      filter: drop-shadow(0 4px 16px v.$azul);
+    }
+    img[alt="Git"]:hover {
+      filter: drop-shadow(0 4px 16px v.$naranja);
+    }
+    img[alt="SQL"]:hover {
+      filter: drop-shadow(0 4px 16px v.$celeste);
     }
   }
 
@@ -74,6 +80,25 @@
         color: v.$blanco;
       }
     }
+  }
+
+  &__bloques {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  &__bloque {
+    flex: 1 1 280px;
+    min-width: 260px;
+  }
+
+  &__subtitle {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: v.$destacado;
   }
 }
 

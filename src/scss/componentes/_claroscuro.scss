@@ -91,7 +91,7 @@
   border-radius: 50%;
   border: none;
   font-size: 2.4rem;
-  background: linear-gradient(135deg, v.$secundario 60%, v.$destacado 100%);
+  background: linear-gradient(135deg, v.$azul 60%, v.$rosa 100%);
   color: v.$blanco;
   box-shadow: 0 4px 16px rgba(33,36,68,0.18);
   cursor: pointer;
@@ -102,7 +102,7 @@
   transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
 
   &:hover {
-    background: linear-gradient(135deg, v.$destacado 60%, v.$acento 100%);
+    background: linear-gradient(135deg, v.$verde 60%, v.$violeta 100%);
     color: v.$blanco;
     transform: scale(1.12) rotate(-8deg);
     box-shadow: 0 8px 24px rgba(233,69,96,0.18);

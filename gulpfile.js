@@ -1,12 +1,14 @@
+import path from 'path';
+import fs from 'fs';
+import { glob } from 'glob';
 import { src, dest, watch, series } from 'gulp';
 import * as dartSass from 'sass';
 import gulpSass from 'gulp-sass';
-import webp from 'gulp-webp';
-import avif from 'gulp-avif';
 
 const sass = gulpSass(dartSass);
 
 import terser from 'gulp-terser';
+import sharp from 'sharp';
 
 export function js ( done ) {
    src('src/js/**/*.js')
@@ -25,29 +27,68 @@ export function css( done ) {
     done()
 }
 
-export function images ( done ) {
-    const options = {
-        quality: 70,
-        progressive: true,
-        interlaced: true,
-        optimizationLevel: 5,
-    };
+export async function crop(done) {
+    const inputFolder = 'src/img/gallery/full'
+    const outputFolder = 'src/img/gallery/thumb';
+    const width = 250;
+    const height = 180;
+    if (!fs.existsSync(outputFolder)) {
+        fs.mkdirSync(outputFolder, { recursive: true })
+    }
+    const images = fs.readdirSync(inputFolder).filter(file => {
+        return /\.(jpg)$/i.test(path.extname(file));
+    });
+    try {
+        images.forEach(file => {
+            const inputFile = path.join(inputFolder, file)
+            const outputFile = path.join(outputFolder, file)
+            sharp(inputFile) 
+                .resize(width, height, {
+                    position: 'centre'
+                })
+                .toFile(outputFile)
+        });
 
-    src('src/img/**/*.{jpg,png}')
-        .pipe(webp(options))
-        .pipe(dest('build/img'));
+        done()
+    } catch (error) {
+        console.log(error)
+    }
+}
 
-    src('src/img/**/*.{jpg,png}')
-        .pipe(avif(options))
-        .pipe(dest('build/img'));
 
+export async function imagenes(done) {
+    const srcDir = './src/img';
+    const buildDir = './build/img';
+    const images =  await glob('./src/img/**/*{jpg,png}')
+
+    images.forEach(file => {
+        const relativePath = path.relative(srcDir, path.dirname(file));
+        const outputSubDir = path.join(buildDir, relativePath);
+        procesarImagenes(file, outputSubDir);
+    });
     done();
+}
+
+function procesarImagenes(file, outputSubDir) {
+    if (!fs.existsSync(outputSubDir)) {
+        fs.mkdirSync(outputSubDir, { recursive: true })
+    }
+    const baseName = path.basename(file, path.extname(file))
+    const extName = path.extname(file)
+    const outputFile = path.join(outputSubDir, `${baseName}${extName}`)
+    const outputFileWebp = path.join(outputSubDir, `${baseName}.webp`)
+    const outputFileAvif = path.join(outputSubDir, `${baseName}.avif`)
+
+    const options = { quality: 80 }
+    sharp(file).jpeg(options).toFile(outputFile)
+    sharp(file).webp(options).toFile(outputFileWebp);
+    sharp(file).avif({ quality: 50 }).toFile(outputFileAvif);
 }
 
 export function dev() {
     watch('src/scss/**/*.scss', css);
     watch('src/js/**/*.js', js);
-    watch('src/img/**/*.{jpg,png}', images);
+    watch('src/img/**/*{jpg,png}', imagenes);
 }
 
-export default series(css, js, images, dev);
+export default series( crop, css, imagenes, js, dev);

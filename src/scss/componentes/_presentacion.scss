@@ -27,8 +27,13 @@
   }
 
   &__title {
-    font-size: 4rem;
-    color: v.$destacado;
+    font-size: 6rem;
+    background: linear-gradient(90deg, #e94560 0%, #98299d 66%);
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: transparent;
     margin-bottom: 1rem;
     animation: fadeRightIn 1.2s cubic-bezier(.77,0,.18,1) both;
   }
